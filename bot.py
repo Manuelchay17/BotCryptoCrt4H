@@ -55,7 +55,7 @@ async def check_setup(symbol, exchange):
                 wick = (last[2] - max(last[4], last[1])) if bullish else (min(last[4], last[1]) - last[3])
                 
                 # 3. Logika Pembagian Batasan Entry CRT: Body vs Wick
-                if body > wiki:
+                if body > wick:
                     entry = last[4] # Limit di Body
                     reason_limit = "BODY lebih tebal dari wick, order limit dipasang pada harga CLOSE M5."
                 else:
