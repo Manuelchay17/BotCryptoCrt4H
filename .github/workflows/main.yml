@@ -1,0 +1,30 @@
+name: CRT Trading Bot
+
+on:
+  schedule:
+    # Karena kita ganti ke TF H1 dan M5 untuk testing, bot wajib dijalankan 
+    # sesering mungkin. Di GitHub Actions gratis, maksimal interval adalah setiap 5 menit.
+    - cron: '*/5 * * * *' 
+  workflow_dispatch: # Memperbolehkan Anda klik "Run workflow" secara manual di GitHub
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        # TAMBAHAN: Wajib menginstal 'python-dotenv' karena kode bot.py kita membutuhkannya
+        run: pip install ccxt pandas python-telegram-bot python-dotenv
+
+      - name: Run Bot
+        # PERBAIKAN: Nama env di sini harus SAMA PERSIS dengan os.getenv() di dalam bot.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python bot.py
